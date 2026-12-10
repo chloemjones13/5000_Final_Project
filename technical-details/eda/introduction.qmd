@@ -1,0 +1,17 @@
+# Introduction and Motivation
+
+The goal of EDA is to identify key trends, patterns, and gaps in our data to catch any mistakes in cleaning so that we can have the best result possible in modeling. This EDA focuses on understanding out data through 4 main questions:
+
+1.  **What does each variable look like on its own?** Its center, spread, skew, and how much is missing
+2.  **How should popularity be measured?**
+3.  **What features are correlation to popularity**
+4.  **What variables need normalization or scaling before modeling**
+
+# Overview of Methods
+
+- **Summary statistics and frequency counts.** We checked stats for the numerical and categorical variables. For numeric variables mean, median, and standard deviation and counts and percentages for categorical ones.
+- **Popularity score.** Each engagement count is divided by the pattern's years on Ravelry, so older patterns don't win just by having had more time. Each yearly rate is log-transformed to pull in its long tail, then z-scored so all five carry equal weight, and the five are averaged. A principal component check confirms that equal weights are reasonable.
+- **Spearman correlation** for numeric variables. It works on ranks, so the extreme values in the count variables don't dominate the way they would with Pearson correlation.
+- **Cramér's V** for pairs of categorical variables, and the **correlation ratio** for a categorical variable against the popularity score.
+- **Statistical tests.** The popularity score is heavily skewed, so I use non-parametric tests: **Mann–Whitney U** instead of a t-test, **Kruskal–Wallis** instead of one-way ANOVA, and **chi-square** tests of independence for cross-tabs. With almost 30,000 patterns nearly every test is significant, so I interpret effect sizes rather than p-values.
+-  **Skewness and normalization.** I compare each variable before and after a log1p transform, and show how z-score and min–max scaling change the scale of a variable but not its shape.
