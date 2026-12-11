@@ -1,6 +1,6 @@
 ## To-do
 
-- [ ] EDA: knitting vs crochet, free vs paid, rating/popularity distributions
+- [ ] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
 - [ ] Text analysis of pattern descriptions and attribute tags
 - [ ] Unsupervised learning
 - [ ] Supervised learning: identify and rank drivers of pattern popularity
@@ -15,6 +15,33 @@
 Solo project. Responsible for all roles.
 
 **Weekly project contribution log:**
+
+**Th: 12-10-2026**
+
+- [x] EDA analysis: summary stats, popularity score, correlations, knitting vs. crochet, free vs. paid, distributions and normalization
+
+<!-- -->
+
+- [x] Cleaning fixes from EDA findings: set impossible prices to missing (\$999,999 placeholder, €220 single pattern), cleared prices on free patterns and \$0 prices on paid patterns, and set reversed yardage ranges and garments over 10,000 yards to missing
+- [x] Built the popularity score: all five engagement counts per year on Ravelry, log-transformed, z-scored, and averaged; checked equal weights with PCA (PC1 explains 77%)
+- [x] Correlation analysis: Spearman for numeric features, Cramér's V for categorical pairs, correlation ratio (η) and Kruskal–Wallis for categories vs. score, Spearman for yarn weight as an ordered variable
+- [x] Feature pairings: score by availability, type, yarn weight, and download type; knitting vs. crochet (Mann–Whitney U); craft crosstabs with chi-square tests
+- [x] Distributions and normalization: skewness before/after log, raw vs. log vs. z-score vs. min–max comparison
+- [x] Saved the popularity score to an `eda_features` table for the modeling pages; built the key findings summary figure
+- [x] Drafted EDA introduction and conclusion pages
+
+**M: 12-07-2026**
+
+- [x] Audited the columns dropped during cleaning and tightened the reasoning for each
+- [x] Fixed a bug where the simplified `yarn_weight` column was created and then dropped in Step 9
+- [x] Reviewed features for data leakage: separated ratings and difficulty (only exist after a pattern is made) from the candidate predictors
+- [x] Set up the EDA page: data loading, variable groups, numeric summary statistics, categorical frequencies
+
+**M: 11-30-2026**
+
+- [x] Planned the EDA structure: univariate analysis, popularity score, correlations, feature pairings, distributions, recap
+- [x] Moved yarn weight simplification from EDA into data cleaning
+- [x] Closed the DuckDB connection at the end of the cleaning notebook so other pages can open the database
 
 **T: 11-24-2026**
 

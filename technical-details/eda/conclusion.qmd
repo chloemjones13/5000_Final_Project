@@ -1,0 +1,40 @@
+# Key Findings
+
+## Data Quality and Description
+
+- Every numeric variable besides favorites count (on a log scale) and years on Ravelry is very skewed, with some being right skewed and others left.
+- The numeric variables have between 0–74% missing and very wide ranges between many variables.
+- Categorical values are more evenly distributed between classes, with many features having even splits, but still there are some, like first_language, that lean very heavily towards one value.
+- Still even with log-scaling many of the patterns have no engagement stats, so we could end up with many low popularity scores.
+
+## Popularity Score Creation
+
+- I considered where to make this score, going between cleaning, EDA, or modeling. I chose EDA since I wanted to do correlations with it, so I needed it before modeling, but it's not really a cleaning step, so I landed on EDA as its home.
+- To make this score I used 5 features indicative of a popularity score: `favorites_count`, `queued_projects_count`, `projects_count`, `comments_count`, and `rating_count`. I also adjusted based off time on platform, so patterns that have been on longer don't have a higher score just because they've had longer to grow.
+- To make the score I did a literature search on the standard way to build a popularity score like this [@oecd2008composite], and from it I made mine by:
+  - Divide by years on Ravelry to get a per-year rate
+  - log1p that rate
+  - z-score it
+  - average the five z-scores together to get one score per pattern
+
+## What Moves with the Popularity Score
+
+- I employed 4 different methods to determine which variables moved with the popularity score
+  - **Numeric**: I used Spearman correlation because the data is very skewed and found price was the strongest, meaning pricier paid patterns were more popular than cheaper paid patterns, probably due to other related factors but interesting.
+  - **Overlapping**: I also used Spearman correlation because the data is skewed but between pairs of features instead of against the score and found that one pair was very strongly ranked: designer pattern count and designer favorites (ρ = 0.79). Meaning designers with more patterns tend to have more favorites, so the two carry mostly the same information. Designer favorites is probably an indicator of how active and well known the designer is on the platform, which does move with popularity (ρ = 0.35), so I should only keep one of the two for modeling.
+  - **Categories vs score:** I used correlation ratio (η) + Kruskal–Wallis H. I had to research this one, but it is a common way to compare categories vs score, and I found that availability was the strongest, which is interesting since free patterns score highest, then paid downloads, then print-only, while the numeric test above showed that among paid patterns, the pricier ones score higher.
+  - **Yarn weigh**t: my personal curiosity since I have only knit using fingering weight yarn I wanted to see if stats could back that up as the most popular one as well and it did, though the overall trend across weights was weak (ρ = −0.04).
+
+## Knitting vs. Crochet
+
+- As one of my main questions, what is more popular, knitting or crochet, I used the popularity scores of each type of craft to see what was more popular using a few different statistical tests.
+  - I first used a violin chart to visualize where each of the types' scores ended up. They both had very similar shapes, with knitting's median popularity being slightly higher.
+  - I then used a Mann-Whitney U test to test if this was a real difference since the score isn't normally distributed, and the result was significant, but with almost 30,000 patterns any slight difference would have been. So the size of the difference matters more than the p-value, and the medians were only about 0.1 apart, meaning knitting is only slightly more popular.
+  - As an additional question I wanted to see what kind of object each craft was making more and if the category was related to the craft. To do this I used a chi-square test to see that link and Cramér's V to see how strong the link is. It shows the two crafts are used to make very different things.
+
+## Takeaways for modeling
+
+- **Target**: Since the main question we are trying to answer is what makes a pattern popular, our target will be the popularity score, which I saved so I don't need to rebuild it for modeling.
+- **Data Leakage**: We made the label (the popularity score) using the five engagement features, so we need to make sure to not include them as features when building our models to prevent data leakage. Also taking out ratings and difficulty since they are only made after someone makes the pattern.
+- **Transformations**: We showed the variable distributions with and without log scaling, and without it many were very skewed, while the log fixed most of them. So going forward to modeling I will need to make sure to transform variables like designer favorites, designer pattern count, yardage, and price. However, some features like years on Ravelry and gauge were made worse by the log, so I'll make sure to leave those as is.
+- **Overlapping Features:** Doing our feature correlation analysis we found that designer pattern count and designer favorites (ρ = 0.79) were overlapping, so it will be best to keep only one for modeling. I will go with designer favorites, since it's more related to popularity.

@@ -42,7 +42,7 @@ These questions may change as the analysis goes on. Data science is an iterative
 |------------------------|------------------------|------------------------|
 | **Data collection** | A uniform random sample of pattern IDs pulled through the Ravelry API, so that popular patterns aren't over-represented the way they are in search results | All |
 | **Data cleaning** | Flattening nested JSON, fixing placeholder values, converting prices to USD, measuring time on Ravelry, and standardizing gauge and yardage | All |
-| **Exploratory analysis** | Distributions, knitting vs. crochet comparisons, and free vs. paid patterns | Q3, Q4 |
+| **Exploratory analysis** | Distributions, building a single popularity score, correlations, knitting vs. crochet comparisons, and free vs. paid patterns | Q3, Q4 |
 | **Unsupervised learning** | Dimensionality reduction and clustering to find pattern "types", plus text features from descriptions and tags | Q5, Q6 |
 | **Supervised learning** | Models that predict popularity and difficulty, with feature importance to explain what drives each | Q1, Q2, Q4 |
 
@@ -52,6 +52,7 @@ The final dataset has about 29,800 patterns (about 17,600 knitting and 12,200 cr
 
 - [Data collection](technical-details/data-collection/main.ipynb)
 - [Data cleaning](technical-details/data-cleaning/main.ipynb)
+- [Exploratory data analysis](technical-details/eda/main.ipynb)
 
 ## Related Work
 
@@ -61,7 +62,9 @@ The final dataset has about 29,800 patterns (about 17,600 knitting and 12,200 cr
 
 **Ratings with few votes.** Ravelry's difficulty ratings are sparse. A project that built a difficulty recommender for knitters found that 80% of Ravelry patterns have fewer than 5 difficulty reviews [@knitpicker]. This is why the cleaning step treats "no votes" as missing rather than 0, and why later steps need to account for how many ratings an average is based on.
 
-**Popularity of online content.** Outside crafts, @szabo2010predicting showed that the long-term popularity of content on Digg and YouTube can be predicted from early attention, with a strong linear relationship between early and later popularity on a log scale. Popularity builds up over time, so a pattern that has been on Ravelry for 15 years has had far more chances to be made than one posted last year. This is why time on Ravelry is a key control in this project.
+**Popularity of online content.** Outside crafts, @szabo2010predicting showed that the long-term popularity of content on Digg and YouTube can be predicted from early attention, with a strong linear relationship between early and later popularity on a log scale. Popularity builds up over time, so a pattern that has been on Ravelry for 15 years has had far more chances to be made than one posted last year. This is why time on Ravelry is a key control in this project. Research on citation counts runs into the same problem, since older papers have had more time to collect citations. The simplest fix is to divide by age, but a more careful approach compares each item only with others of a similar age [@vaccario2017ranking].
+
+**Building a popularity score.** Ravelry records several kinds of engagement (favorites, queued projects, projects, comments, and ratings), so "popularity" isn't a single number. The OECD's handbook on composite indicators lays out the standard way to combine several measures into one: choose the indicators, normalize them onto a common scale, weight them, and aggregate them, then check the result with principal component analysis [@oecd2008composite]. The same idea has been applied to social media, where @munoz2022engagement built a composite index to measure engagement on Twitter. This project follows that approach to build a single popularity score from Ravelry's engagement counts.
 
 **The effect of "free."** @shampanier2007zero showed that a price of zero isn't just a low price: people treat free products as more valuable than a standard cost-benefit view predicts and choose them far more often. If that holds on Ravelry, free patterns should get much more engagement than cheap paid ones, which question 4 tests directly.
 
