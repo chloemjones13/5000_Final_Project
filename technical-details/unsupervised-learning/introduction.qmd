@@ -1,0 +1,21 @@
+# Introduction 
+
+## Outline
+
+In unsupervised learning the main question we want to answer is what natural pattern type groups exist and what feature do they most line up with? Popularity, craft type, or even yarn type? To accomplish this for unsupervised learning we will focus on two main tasks: Dimensionity reduction including PCA, t-SNE, and their evaluation and comparison, and Clustering methods K-Means, DBSAN and Hierarchal clustering, and their results. We can also use the results of this to help select important features for supervised learning buy evaluating cluster types.
+
+## Methods
+
+### Dimensionity reduction
+
+PCA -
+
+t - SNE -
+
+### Clustering
+
+K-Means -
+
+DBSAN -
+
+Hierarchal clustering -
