@@ -14,4 +14,4 @@ The goal of EDA is to identify key trends, patterns, and gaps in our data to cat
 - **Spearman correlation** for numeric variables. It works on ranks, so the extreme values in the count variables don't dominate the way they would with Pearson correlation.
 - **Cramér's V** for pairs of categorical variables, and the **correlation ratio** for a categorical variable against the popularity score.
 - **Statistical tests.** The popularity score is heavily skewed, so I use non-parametric tests: **Mann–Whitney U** instead of a t-test, **Kruskal–Wallis** instead of one-way ANOVA, and **chi-square** tests of independence for cross-tabs. With almost 30,000 patterns nearly every test is significant, so I interpret effect sizes rather than p-values.
--  **Skewness and normalization.** I compare each variable before and after a log1p transform, and show how z-score and min–max scaling change the scale of a variable but not its shape.
+- **Skewness and normalization.** I compare each variable before and after a log1p transform, and show how z-score and min–max scaling change the scale of a variable but not its shape.
