@@ -1,8 +1,7 @@
 ## To-do
 
-- [x] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
+- [] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
 - [ ] Text analysis of pattern descriptions and attribute tags
-- [x] Unsupervised learning
 - [ ] Supervised learning: identify and rank drivers of pattern popularity
 - [ ] Write report.qmd and finalize the landing page
 - [ ] Fill in LLM usage log
