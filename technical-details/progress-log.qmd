@@ -1,8 +1,8 @@
 ## To-do
 
-- [ ] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
+- [x] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
 - [ ] Text analysis of pattern descriptions and attribute tags
-- [ ] Unsupervised learning
+- [x] Unsupervised learning
 - [ ] Supervised learning: identify and rank drivers of pattern popularity
 - [ ] Write report.qmd and finalize the landing page
 - [ ] Fill in LLM usage log
@@ -16,12 +16,31 @@ Solo project. Responsible for all roles.
 
 **Weekly project contribution log:**
 
+**Sa: 12-12-2026**
+
+- [x] Feature selection: Spearman correlation heatmap, correlation-based feature selection (CFS, adapted from Lab 12) on all three targets (all picked `price_usd`, `author_favorites_count`, `notes_words`), and random forest permutation importance
+- [x] Tested dropping correlated pairs (`rows_per_4in`, `yards_max`, `author_patterns_count`); every model scored worse, so kept all features
+- [x] Regression: compared ridge, linear SVR, KNN, decision tree, random forest, gradient boosting, and MLP; tuned gradient boosting and random forest with GridSearchCV on the fixed validation set (PredefinedSplit)
+- [x] Voting ensemble (gradient boosting + random forest + MLP) was the best regression model; refit on train + validation, test R² 0.504
+- [x] Compared feature sets (designer only, all except designer, all) and built a learning curve (\~+0.02 R² per doubling of training data)
+- [x] Scored the final models by craft and pattern type
+- [x] Binary and multi-class: compared logistic regression, linear SVM, KNN, decision tree, random forest, and gradient boosting; tuned the top models; gradient boosting best (binary test ROC-AUC 0.858, multi-class test macro F1 0.59)
+- [x] Plots: parity plot, ROC curves, confusion matrices, cross-task model comparison
+- [x] Literature search on content popularity prediction for related work
+- [ ] Finish supervised learning write-up
+
+**F: 12-11-2026**
+
+- [x] Planned the supervised learning page: regression, binary, and multi-class sections, all predicting popularity
+- [x] 60/20/20 train/validation/test split, stratified on popularity score deciles; checked score distributions match across sets
+- [x] Built targets with training-set cutoffs: popularity score (regression), top 25% vs. rest (binary), thirds of the score (multi-class)
+- [x] Added the top 20 attribute tags (chosen from the training set) as 0/1 features
+- [x] Extended the unsupervised preprocessing pipeline (log, median fill + missing flags, scaling, one-hot encoding) to the new features
+- [x] Baselines and first models: ridge regression and logistic regression for all three tasks
+
 **Th: 12-10-2026**
 
 - [x] EDA analysis: summary stats, popularity score, correlations, knitting vs. crochet, free vs. paid, distributions and normalization
-
-<!-- -->
-
 - [x] Cleaning fixes from EDA findings: set impossible prices to missing (\$999,999 placeholder, €220 single pattern), cleared prices on free patterns and \$0 prices on paid patterns, and set reversed yardage ranges and garments over 10,000 yards to missing
 - [x] Built the popularity score: all five engagement counts per year on Ravelry, log-transformed, z-scored, and averaged; checked equal weights with PCA (PC1 explains 77%)
 - [x] Correlation analysis: Spearman for numeric features, Cramér's V for categorical pairs, correlation ratio (η) and Kruskal–Wallis for categories vs. score, Spearman for yarn weight as an ordered variable

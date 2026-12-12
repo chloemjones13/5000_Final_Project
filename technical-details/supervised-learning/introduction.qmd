@@ -12,12 +12,18 @@
 
 #### Baseline (dummy) models
 
-#### Linear and ridge regression
+#### Linear SVM / SVR
 
-#### Logistic regression
+#### Ridge /Logistic regression
 
 #### K-nearest neighbors
 
 #### Decision tree
 
 #### Random forest
+
+#### **Gradient Boosting**
+
+#### **MLP**
+
+#### **Ensemble(voting)**
