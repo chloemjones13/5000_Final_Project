@@ -1,6 +1,5 @@
 ---
 title: "What Makes a Knitting or Crochet Pattern Popular?"
-subtitle: "Final report"
 bibliography: ../assets/references.bib
 ---
 
@@ -99,8 +98,6 @@ Ultimatly for a designer this means picking a popular type of pattern isn't enou
 ## What's Next
 
 Also future additions to collection could be collecting user comments and collecting future patterns and data to comapre between months and how patterns change over time.
-
-## Explore the Details
 
 ## References
 

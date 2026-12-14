@@ -2,3 +2,48 @@
 $primary: #e75480;
 $navbar-bg: #e75480;
 $navbar-fg: #ffffff;
+
+/*-- scss:rules --*/
+// Pink gingham background (change 14px/28px to resize the squares)
+body {
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(231, 84, 128, 0.45) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(0deg, rgba(231, 84, 128, 0.45) 0 14px, transparent 14px 28px);
+  background-attachment: fixed;
+}
+
+// White "paper" panel glued onto the gingham, holding the page content and footer
+#quarto-content,
+.nav-footer {
+  background-color: #ffffff;
+  margin-left: auto;
+  margin-right: auto;
+}
+#quarto-content { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); }
+.nav-footer { box-shadow: 0 8px 12px -6px rgba(0, 0, 0, 0.15); }  // shadow below only, so no line above the footer
+
+// Panel width: on laptops and wider, leave at least 60px of gingham on each side (phones get the full width)
+@media (min-width: 992px) {
+  #quarto-content,
+  .nav-footer {
+    max-width: min(1300px, calc(100% - 120px));
+  }
+}
+
+// Gingham strip above the panel (below the navbar / title banner)
+#title-block-header,
+.quarto-title-banner { margin-bottom: 0 !important; }
+#quarto-content {
+  margin-top: 40px !important;
+  padding-top: 2em;
+  border-radius: 4px 4px 0 0;
+}
+
+// Footer is the bottom of the same panel, with gingham below it
+body { padding-bottom: 40px; }
+.nav-footer {
+  margin-top: 0;
+  border-radius: 0 0 4px 4px;
+  border-top: none;
+}
