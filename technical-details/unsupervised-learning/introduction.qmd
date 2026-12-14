@@ -1,21 +1,43 @@
-# Introduction 
+# Introduction
 
 ## Outline
 
-In unsupervised learning the main question we want to answer is what natural pattern type groups exist and what feature do they most line up with? Popularity, craft type, or even yarn type? To accomplish this for unsupervised learning we will focus on two main tasks: Dimensionity reduction including PCA, t-SNE, and their evaluation and comparison, and Clustering methods K-Means, DBSAN and Hierarchal clustering, and their results. We can also use the results of this to help select important features for supervised learning buy evaluating cluster types.
+In unsupervised learning the main question we want to answer is what natural pattern type groups exist and what feature do they most line up with? Popularity, craft type, or even yarn type? To accomplish this for unsupervised learning we will focus on two main tasks: Dimensionity reduction including PCA, t-SNE, and their evaluation and comparison, and Clustering methods K-Means, DBSAN and Hierarchal clustering, and their results. We can also use the results of this to help select important features for supervised learning buy evaluating cluster types. A sample of 5,000 patterns is used due to the computational limits of my computer with performing some of the unsupervised tasks.
 
 ## Methods
 
 ### Dimensionity reduction
 
-PCA -
+**PCA**
 
-t - SNE -
+- PCA finds principal components along directions where data varies most to find a principal component that explains the most variance as possible in the data.
+
+**t - SNE**
+
+- t - SNE takes data and maps it into 2-D keeping neighbors in feature space into neighbors in the plot. Its a good way to visualize local groups.
 
 ### Clustering
 
-K-Means -
+**K-Means**
 
-DBSAN -
+K-means splits data into K different groups and assigns each patterns to nearest cluster center and keeps updating centers until they stop moving. Data needs to be properly scaled so that large values cant dominate. Centers are not randomly assigned but determined by scikit learn.
 
-Hierarchal clustering -
+Streghths are that K-means is fast simple and easy to scale to large data, however has a few assumptions that clusters are relatively round, similar in density, and similar in size. However some weaknesses is that every pattern is forced into clusters even outliers.
+
+For parameters you choose k the number of clusters and then calculate the silhouette score which tells you the structure of your groups. Above 0.5 is strong structure, 0.25–0.5 is weak, below 0.25 means no substantial structure.
+
+**DBSAN**
+
+The goal of DBSCAN is to group patterns that sit in dense neighborhoods and then labels isolated patterns as noise. I differs from k means in that it finds clusters of any shape without needing k ahead of time.
+
+For parameters DBSCAN uses two parameters eps and min_samples. Eps is the radius of a pattern's neighborhood, and min_samples is how many patterns need to be inside that radius for it to count as dense.
+
+The biggest strength of DBSCAN is that you don't have to pick k, and outliers get labeled as noise instead of being forced into a group like in K-Means. The weakness is that one eps has to work for the whole dataset, so it struggles when some areas are much denser than others. It's also very sensitive to eps, and with 52 features the distances between patterns start to look alike, which makes a good eps hard to find.
+
+**Hierarchal clustering**
+
+Hierarchical clustering is a great data visualization tool that starts with every pattern as its own cluster and then repeatedly merges the two closest clusters, building a tree of groupings. It is very slow on large amounts of data which is one reason we decided to sample.
+
+For parameters you choose n_clusters, the number of clusters to cut the tree into, and the linkage, which decides how the distance between two clusters is measured. To choose n_clusters I used the same silhouette search as K-Means, from 2 to 10, and checked it against the dendrogram.
+
+A strength of hierarchical clustering is that you don't have to pick k to build the tree, and it gives the same result every time since there's no randomness. The downside is that it compares every pair of patterns, which is about 12.5 million pairs for 5,000 patterns, and once two clusters are merged they can't be split again.
