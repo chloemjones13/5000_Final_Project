@@ -1,10 +1,12 @@
 ## To-do
 
-- [] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
-- [ ] Text analysis of pattern descriptions and attribute tags
-- [ ] Supervised learning: identify and rank drivers of pattern popularity
+- [x] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
+- [x] Text analysis of pattern descriptions and attribute tags
+- [x] Supervised learning: identify and rank drivers of pattern popularity
 - [ ] Write report.qmd and finalize the landing page
+- [ ] Finish data cleaning write-up: Step 10 summary, missing-value plot notes
 - [ ] Fill in LLM usage log
+- [ ] Write README and remove template instruction files
 - [ ] Final build + deploy to GU Domains (due 12-14-2026)
 
 ## Chloe Jones
@@ -15,18 +17,24 @@ Solo project. Responsible for all roles.
 
 **Weekly project contribution log:**
 
+**Su: 12-13-2026**
+
+- [x] Finished supervised learning write-up: introduction and methods overview for each algorithm, regression, binary, and multi-class interpretations, and conclusion with limitations
+- [x] Data cleaning: added before/after missing-value plots and price outlier box plots, rewrote step descriptions, and expanded the introduction
+- [x] Unsupervised learning: wrote the introduction (PCA, t-SNE, K-Means, DBSCAN, hierarchical clustering) and the conclusion comparing methods and clusters vs. craft and popularity
+- [x] Planned the final report outline
+
 **Sa: 12-12-2026**
 
 - [x] Feature selection: Spearman correlation heatmap, correlation-based feature selection (CFS, adapted from Lab 12) on all three targets (all picked `price_usd`, `author_favorites_count`, `notes_words`), and random forest permutation importance
 - [x] Tested dropping correlated pairs (`rows_per_4in`, `yards_max`, `author_patterns_count`); every model scored worse, so kept all features
 - [x] Regression: compared ridge, linear SVR, KNN, decision tree, random forest, gradient boosting, and MLP; tuned gradient boosting and random forest with GridSearchCV on the fixed validation set (PredefinedSplit)
-- [x] Voting ensemble (gradient boosting + random forest + MLP) was the best regression model; refit on train + validation, test R² 0.504
-- [x] Compared feature sets (designer only, all except designer, all) and built a learning curve (\~+0.02 R² per doubling of training data)
+- [x] Voting ensemble (gradient boosting + random forest + MLP) was the best regression model; test R² 0.497
+- [x] Compared feature sets (designer only, all except designer, all)
 - [x] Scored the final models by craft and pattern type
 - [x] Binary and multi-class: compared logistic regression, linear SVM, KNN, decision tree, random forest, and gradient boosting; tuned the top models; gradient boosting best (binary test ROC-AUC 0.858, multi-class test macro F1 0.59)
 - [x] Plots: parity plot, ROC curves, confusion matrices, cross-task model comparison
 - [x] Literature search on content popularity prediction for related work
-- [ ] Finish supervised learning write-up
 
 **F: 12-11-2026**
 
@@ -66,7 +74,7 @@ Solo project. Responsible for all roles.
 - [x] Filled in collection results table
 - [x] Started data cleaning in DuckDB: loaded raw JSONL, dropped empty columns, recoded unrated patterns' rating_average to NaN, built an `availability` feature (free / paid download / print)
 - [x] Updated About Me page
-- [x] Finish data cleaning: missing-data viz, outlier handling, before/after comparisons, save cleaned table to `data/processed-data`
+- [x] Finish data cleaning: outlier handling, before/after comparisons, save cleaned table to `data/processed-data`
 - [x] Write data cleaning methods.qmd
 
 **M: 11-23-2026**
