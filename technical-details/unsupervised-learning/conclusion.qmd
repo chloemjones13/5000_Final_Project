@@ -1,0 +1,37 @@
+# Conclusion
+
+## Dimensionality Reduction
+
+### PCA
+
+The results for PCA were that the first principal component explains 16% of the variance and the second 12% and it takes about 10 components to reach 70%. When I colored the PCA map by craft, knitting and crochet partly separate along PC1 even though craft wasn't one of the inputs. I also tried coloring by popularity and there was no visible pattern all different tiers where clustered together.
+
+### t-SNE
+
+For t-SNE at perplexity 5 the map is mostly a single big blob with small outlier groups, while when increasing perplexity to 30 and 50 both show more clear separate groups and look very similar to each other, so I used 30 for the rest of the page. Most of the groups on the map are mostly one craft consistent with the PCA results. Also consistent with PCA colored by popularity, every group has a mix of high and low scores.
+
+### PCA vs. t-SNE
+
+When comparing the methods t-SNE did a much better job of showing groups separated, but its axes and distances don't mean anything, so it's only useful for looking at the data. However even through PCA's map is much messier, the components can be explained through the weights and could be used as features in a model. Both agreed that patterns can be separated by craft but not by popularity.
+
+## Clustering
+
+### K-Means
+
+My silhouette search to find the best k helped me pick k = 2 with a score of 0.11, which means the groups overlap a lot. The two clusters also reaffirm clusters by craft type with cluster 0 being 62% crochet and cluster 1 is 82% knitting so the split is roughly crochet vs. knitted .
+
+### DBSCAN
+
+The search for DBSCAN's best eps ending up finding eps = 3.25 with a silhouette score of 0.50, which looks like the best of the three clustering approaches. Howevr that score is pretty misleading on the map almost every pattern is in one giant cluster, with only one other cluster being a tiny cluster and some noise. This data doesn't have separate dense areas, so DBSCAN didn't find any useful structure.
+
+### Hierarchical
+
+Hierarchial silhouette search picked 5 clusters with a score of 0.10 however i ended up using k = 2 to compare it directly with K-Means. The dendrogram also supports 2, since the largest gap is at the very top split.
+
+### Comparing Methods
+
+K-Means and hierarchical clustering gave similar results and DBSCAN wasn't useful. All of the silhouette scores were low except for DBSCANS but again it wasn't useful, so knitting and crochet patterns don't fall into perfect groups and overlap a lot.
+
+## Summary
+
+Knitting and crochet patterns naturally tend to group by craft but those groups say almost nothing about how popular a pattern will be unfortunately. Ultimatly for a designer this means picking a popular type of pattern isn't enough on its own to make a pattern successful.
