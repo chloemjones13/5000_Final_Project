@@ -15,3 +15,9 @@ However no matter what you need cleaned data for its always best to consider:
 - **Subsetting the Data**
 
 - **etc**.
+
+This Dataset contains 30,038 patterns × 54 columns, as nested JSON from the Ravelry API and what comes out is a cleaned table of 29,811 patterns × 59 columns.
+
+For this Data Set cleaning was especially challenging since I have a tricky prediction task so i want to keep as many features as possible and a lot of the data is from user and posters on the platform so it is very messy. Sererval times during EDA and Modeling I also had to revisit cleaning to make further revisions.
+
+I would post/ upload the cleaned data but the Ravalery API asks user to not published clean data anywhere.
