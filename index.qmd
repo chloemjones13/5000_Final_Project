@@ -40,7 +40,7 @@ These questions changed as the analysis went on. Originally I had six questions 
 ## Project Overview
 
 | Step | What happens |
-|------------------------------------|----------------------------------------------------------------------------------------------------------------|
+|------------------|-----------------------------------------------------|
 | [**Data collection**](technical-details/data-collection/main.ipynb) | A uniform random sample of pattern IDs pulled through the Ravelry API, so that popular patterns aren't over-represented the way they are in search results |
 | [**Data cleaning**](technical-details/data-cleaning/main.ipynb) | Flattening nested JSON, fixing placeholder values, converting prices to USD, measuring time on Ravelry, and standardizing gauge and yardage |
 | [**Exploratory data analysis**](technical-details/eda/main.ipynb) | Distributions, building a single popularity score, correlations, knitting vs. crochet comparisons, and free vs. paid patterns |

@@ -1,38 +1,104 @@
-# Report
-
 ---
 title: "What Makes a Knitting or Crochet Pattern Popular?"
 subtitle: "Final report"
 bibliography: ../assets/references.bib
 ---
 
+# Report
+
 ## The Short Version
+
+Ravelry is the largest online space for knitters and crocheters and other niche craft types. It's a pattern database, marketplace, and a social network all in one.
+
+Every Raverlry patterns competes for attention. Some get made by thousands of people, and most are made by only a handful.
+
+Based of the scores we can say round half of the variation in popularity is predictable from whats known at pattern publication and the model tends to able to separate high popularity vs low popularity very well but struggles with scores in the middle.
 
 ## Why This Matters
 
+I love knitting and crocheting, and someday I'd like to design and sell my own patterns on Ravelry. Before doing that, I want to understand which kinds of patterns actually get made. Is it the yarn, the price, the difficulty, the designer, or the way the pattern is described?
+
+That question also matters beyond me too. As mentioned above Ravelry works like a marketplace for thousands of independent designers, most small sellers, but for some of whom pattern sales are real income. Similar research on handmade marketplaces like Etsy shows how much invisible work these sellers put into their listings/patterns being seen: writing listings, figuring out platform algorithms, and adapting to platform rules [@razaq2022etsy]. So it would be nice if data on what drives engagement could help designers spend that effort where it counts on the craft and product no the strategy behind selling.
+
 ## What I Set Out to Answer
 
+Comparing knitting and crochet runs through all five questions.
+
+1.  **What predicts a pattern's popularity?** Which features (yarn weight, yardage, price, pattern type, designer, time on Ravelry) best predict how many people make and favorite a pattern, and how much does each one matter?
+2.  **How do knitting and crochet patterns differ?** How do the two crafts compare in yardage, price, pattern type, and popularity?
+3.  **Do free patterns get more engagement than paid ones?**
+4.  **What natural "types" of patterns exist?** When patterns are grouped by their features, what clusters appear, and do they line up with craft or pattern type?
+5.  **What do pattern descriptions and tags reveal?** Do the words designers use and the attributes they tag (e.g. "beginner", "in-the-round", "unisex") differ between popular and less popular patterns?
+
 ## The Data
+
+Every one of those patterns competes for attention. Some get made by thousands of people, and most are made by only a handful. This project uses a random sample of about 30,000 patterns, collected through the Ravelry API [@ravelry_api], to find out what separates the two, and how knitting and crochet patterns differ along the way.
+
+The final dataset has about 29,800 patterns (about 17,600 knitting and 12,200 crochet) with information on craft, pattern type and category, yarn weight, yardage, gauge, price, ratings, difficulty, designer, languages, attributes, and the designer's written description.
+
+To make this score I used 5 popularity related features: favorites_count, queued_projects_count, projects_count, comments_count, and rating_count. I also adjusted based off time on platform, so patterns that have been on longer don't have a higher score just because they've had longer to grow.
 
 ## What I Found
 
 ### 1. A few patterns get most of the attention
 
+Still even with log-scaling many of the patterns have no engagement stats, so we could end up with many low popularity scores.
+
 ### 2. Knitting and crochet patterns behave differently
+
+I first used a violin chart to visualize where each of the types' scores ended up. They both had very similar shapes, with knitting's median popularity being slightly higher.
+
+I then used a Mann-Whitney U test to test if this was a real difference since the score isn't normally distributed, and the result was significant, but with almost 30,000 patterns any slight difference would have been. So the size of the difference matters more than the p-value, and the medians were only about 0.1 apart, meaning knitting is only slightly more popular.
+
+As an additional question I wanted to see what kind of object each craft was making more and if the category was related to the craft. To do this I used a chi-square test to see that link and Cramér's V to see how strong the link is. It shows the two crafts are used to make very different things.
+
+For how popularity is different across our pattern types knitting turned out to be more predictable than crochet (R² 0.520 vs. 0.402; ROC-AUC 0.859 vs. 0.847). This could be due to it having more data.
 
 ### 3. Free vs. paid
 
+**Numeric**: I used Spearman correlation because the data is very skewed and found price was the strongest, meaning pricier paid patterns were more popular than cheaper paid patterns, probably due to other related factors but interesting.
+
+**Categories vs score:** I used correlation ratio (η) + Kruskal–Wallis H. I had to research this one, but it is a common way to compare categories vs score, and I found that availability was the strongest, which is interesting since free patterns score highest, then paid downloads, then print-only, while the numeric test above showed that among paid patterns, the pricier ones score higher.
+
 ### 4. Patterns fall into natural groups
+
+Knitting and crochet patterns naturally tend to group by craft but those groups say almost nothing about how popular a pattern will be unfortunately.
+
+Both agreed that patterns can be separated by craft but not by popularity.
 
 ### 5. Who the designer is matters most, but not only that
 
+Designer favorites is probably an indicator of how active and well known the designer is on the platform, which does move with popularity (ρ = 0.35), so I should only keep one of the two for modeling.
+
+For the most predictable features of popularity the designer features dominate. author_favorites_count and author_patterns_count are by far the top permutation importances. Which lines up well with what intuition would tell you. When I tested across different feature sets designer only R² 0.373, all except designer 0.316, all 0.492. Neither set does well alone, and together they're clearly better.
+
+As for what other features are important in predicting popularity after the designer features the next best was availability (free vs. paid), description length (notes_words), and time on Ravelry. Craft, yarn weight, pattern type, and tags add almost nothing once those are in.
+
 ### 6. About half of popularity is predictable
+
+Overall popularity is not very predictable with my current methods Best per task (test):
+
+Regression: R² 0.497, Binary: ROC-AUC 0.858 Multi-class: macro F1 0.590
+
+Based of the scores we can say round half of the variation in popularity is predictable from whats known at publication and the model tends to separate high vs low very well but struggles with scores in the middle.
+
+By pattern type: garments (skirt, pullover, jacket, cardigan) are most predictabl and for the least pet, "other", home, and bag are. This doesnt nesscairaly have todo with the number of data points for each pattern type so I would guess it due to how authors fill specfic pattern types out but more analysis would be needed to say for sure. <!-- Supervised conclusion -->
 
 ## What This Means for Designers
 
+Ultimatly for a designer this means picking a popular type of pattern isn't enough on its own to make a pattern successful.
+
 ## Limitations
 
+- The designer features measure the designer's success today, not at publication.
+- Engagement adds up over time. Dividing by years on Ravelry helps but doesn't fully fix it for very new patterns.
+- The popular / tier cutoffs are arbitrary splits of a continuous score, which is part of why "mid" is hard.
+- More data could help but I didn't have enough time to collect more after seeing test scores.
+- We have more data we could utilized, description text only enters as a word count. As another next step I would have like to try TF-IDF or embeddings for the description text.
+
 ## What's Next
+
+Also future additions to collection could be collecting user comments and collecting future patterns and data to comapre between months and how patterns change over time.
 
 ## Explore the Details
 
