@@ -1,11 +1,35 @@
 # Conclusion
 
+The overall goal was the be able to predict various aspects of popularity from the knitting pattern data either numerically how popular, is it popular and what tier if popularity.
+
 ## Discussion
 
 ### Result Interpretation
 
+Overall popularity is not very predictable with my current methods Best per task (test):
+
+Regression: R² 0.497, Binary: ROC-AUC 0.858 Multi-class: macro F1 0.590
+
+Based of the scores we can say round half of the variation in popularity is predictable from whats known at publication and the model tends to separate high vs low very well but struggles with scores in the middle.
+
 ### Model Performance Comparison
+
+Acorss all tasks the models essentially had the same ranking in all three tasks: gradient boosting / ensemble on top, logistic/ridge close behind, decision tree and KNN at the bottom. Regression and Binary classification tend to perform better than multiclass i think this is because of the additional complexity of having a middle class.
+
+Overall tuning only gained around \~0.001–0.005 everywhere, so we can conclude the limit is the likely the features, not the hyperparameters.
 
 ### Insights Gained
 
+1.  For the most predictable features of popularity the designer features dominate. author_favorites_count and author_patterns_count are by far the top permutation importances. Which lines up well with what intuition would tell you. When I tested across different feature sets designer only R² 0.373, all except designer 0.316, all 0.492. Neither set does well alone, and together they're clearly better.
+2.  As for what other features are important in predicting popularity after the designer features the next best was availability (free vs. paid), description length (notes_words), and time on Ravelry. Craft, yarn weight, pattern type, and tags add almost nothing once those are in.
+3.  For how popularity is different across our pattern types knitting turned out to be more predictable than crochet (R² 0.520 vs. 0.402; ROC-AUC 0.859 vs. 0.847). This could be due to it having more data.
+4.  By pattern type: garments (skirt, pullover, jacket, cardigan) are most predictabl and for the least pet, "other", home, and bag are. This doesnt nesscairaly have todo with the number of data points for each pattern type so I would guess it due to how authors fill specfic pattern types out but more analysis would be needed to say for sure.
+5.  CFS picked the same 3 features for all three targets: price_usd, author_favorites_count, notes_words. Which also lines of the the other feature importance tasks we tried.
+
 ## Limitations
+
+- The designer features measure the designer's success today, not at publication.
+- Engagement adds up over time. Dividing by years on Ravelry helps but doesn't fully fix it for very new patterns.
+- The popular / tier cutoffs are arbitrary splits of a continuous score, which is part of why "mid" is hard.
+- More data could help but I didn't have enough time to collect more after seeing test scores.
+- We have more data we could utilized, description text only enters as a word count. As another next step I would have like to try TF-IDF or embeddings for the description text.
