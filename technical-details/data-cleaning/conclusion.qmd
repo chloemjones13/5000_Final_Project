@@ -1,0 +1,7 @@
+# Conclusion
+
+Overall my cleaning took the raw data from 30,038 rows × 54 columns to a slight decrease 29,811 knitting and crochet rows × a slight increase of 59 columns. Most of the rows I removed were patterns from other crafts, since this project only compares knitting and crochet and there was very few of them.
+
+My most troublesome problems were missing or placeholder values. Zeros and "No weight specified" stood in for several columns like missing gauge, yardage, and yarn weight, so I turned them into real missing values instead of letting them count as an actual value. The price column also needed work, price was in each designer's own currency, so I converted everything to USD, and I removed impossible values like the \$999,999 placeholder along with checking as many other features as I could for outlier values.
+
+Cleaning also wasn't a one-time step. EDA turned up more price and yardage problems and modeling and clustering also brought to light more problems, so I came back and fixed them here, and the cleaned table is saved to DuckDB as clean_table.
