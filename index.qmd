@@ -9,23 +9,25 @@ resources:
 
 ## Introduction
 
-Ravelry is the largest online home for knitters and crocheters. It's a pattern database, a marketplace, and a social network in one. Designers post patterns for free or for sale, and users log the projects they make, favorite and queue patterns they want to try, and rate patterns on quality and difficulty. Ravelry describes its database as the world's most extensive collection of patterns and yarns, with nearly half a million patterns available to download directly on the site and over 9 million members [@ravelry_about].
+Ravelry is the largest online space for knitters and crocheters and other niche craft types. It's a pattern database, marketplace, and a social network all in one. Theres lots you can do on the platform designers post patterns for free or a cost, and users log the projects they make, favorite and queue patterns they want to try, and rate patterns on quality and difficulty. Ravelry describes its database as "*the world's most extensive collection of patterns and yarns, with nearly half a million patterns available to download directly on the site and over 9 million members*" [@ravelry_about].
 
-Every one of those patterns competes for attention. Some get made by thousands of people, and most are made by only a handful. This project uses a random sample of about 30,000 patterns, collected through the Ravelry API [@ravelry_api], to find out what separates the two, and how knitting and crochet patterns differ along the way.
+All of these patterns competes for attention. Some get made by thousands of people, however are only most are made by only a handful. Some make their livings from pattern sales others post just as a side hobby. This project uses a random sample of about 30,000 patterns, collected through the Ravelry API [@ravelry_api], to find out what separates the two, and how knitting and crochet patterns as those tow groups dominate the platform.
 
-This site walks through the full data science process: collecting the data, cleaning it, exploring it, finding natural groups of patterns, and building models that explain popularity. I've written it for data scientists and for anyone curious about the business side of a craft community, including pattern designers.
+This website walks through the full data science pipeline: [collecting the data,](technical-details/data-collection/main.ipynb) [cleaning it](technical-details/data-cleaning/main.ipynb), [exploring it](technical-details/eda/main.ipynb), [finding natural groups of patterns](technical-details/unsupervised-learning/main.ipynb), and [building models that explain popularity](technical-details/supervised-learning/main.ipynb).
 
 ## Motivation
 
-I love knitting and crocheting, and someday I'd like to design and sell my own patterns on Ravelry. Before doing that, I want to understand which kinds of patterns actually get made. Is it the yarn, the price, the difficulty, the designer, or the way the pattern is described?
+**Why use the Ravalry API?**
 
-That question matters beyond me. Ravelry works like a marketplace for thousands of independent designers, most of them small sellers, for whom pattern sales are real income. Research on handmade marketplaces like Etsy shows how much invisible work these sellers put into being seen: writing listings, figuring out platform algorithms, and adapting to platform rules [@razaq2022etsy]. Data on what drives engagement could help designers spend that effort where it counts.
+I love knitting and crocheting, and someday I'd like to design and sell my own patterns on Ravelry. Before doing that, I want to understand which kinds of patterns actually get made and are they typically free or paid? Is it the yarn, the price, the difficulty, the designer, or the way the pattern is described?
 
-Knitting and crochet also share a platform but are different crafts, with different tools, techniques, and communities. Most work on Ravelry focuses on knitting. I want to compare the two side by side: whether crochet patterns are rated easier, priced differently, or made more often, and whether the same things drive popularity in both crafts.
+That question also matters beyond just me. As mentioned above Ravelry works like a marketplace for thousands of independent designers, most small sellers, but for some of whom pattern sales are real income. Similar research on handmade marketplaces like Etsy shows how much invisible work these sellers put into their listings/patterns being seen: writing listings, figuring out platform algorithms, and adapting to platform rules [@razaq2022etsy]. So it would be nice if data on what drives engagement could help designers spend that effort where it counts on the craft and product no the strategy behind selling.
+
+Knitting and crochet also share a platform but are different crafts, with different tools, techniques, and communities. The majority of work on Ravelry focuses on knitting. Still I want to compare the crafts side by side: whether crochet patterns are rated easier, priced differently, or made more often, and whether the same things drive popularity in both crafts.
 
 ## Research Questions
 
-Comparing knitting and crochet runs through all five questions.
+Comparing knitting, crochet, and a patterns popularity leave me with 5 main questions:
 
 1.  **What predicts a pattern's popularity?** Which features (yarn weight, yardage, price, pattern type, designer, time on Ravelry) best predict how many people make and favorite a pattern, and how much does each one matter?
 2.  **How do knitting and crochet patterns differ?** How do the two crafts compare in yardage, price, pattern type, and popularity?
@@ -38,18 +40,18 @@ These questions changed as the analysis went on. Originally I had six questions 
 ## Project Overview
 
 | Step | What happens |
-|------------------------------------|------------------------------------|
+|------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | [**Data collection**](technical-details/data-collection/main.ipynb) | A uniform random sample of pattern IDs pulled through the Ravelry API, so that popular patterns aren't over-represented the way they are in search results |
 | [**Data cleaning**](technical-details/data-cleaning/main.ipynb) | Flattening nested JSON, fixing placeholder values, converting prices to USD, measuring time on Ravelry, and standardizing gauge and yardage |
 | [**Exploratory data analysis**](technical-details/eda/main.ipynb) | Distributions, building a single popularity score, correlations, knitting vs. crochet comparisons, and free vs. paid patterns |
 | [**Unsupervised learning**](technical-details/unsupervised-learning/main.ipynb) | Dimensionality reduction and clustering to find pattern "types", plus the tags and description words that set each cluster apart |
 | [**Supervised learning**](technical-details/supervised-learning/main.ipynb) | Models that predict popularity (as a score, as popular vs. not, and as low/mid/high tiers), with feature importance to explain what drives it |
 
-The final dataset has about 29,800 patterns (about 17,600 knitting and 12,200 crochet) with information on craft, pattern type and category, yarn weight, yardage, gauge, price, ratings, difficulty, designer, languages, attributes, and the designer's written description.
+The final dataset ended up having about 29,800 patterns (about 17,600 knitting and 12,200 crochet) with information on craft, pattern type and category, yarn weight, yardage, gauge, price, ratings, difficulty, designer, languages, attributes, and the designer's written description.
 
 ## Related Work
 
-**Ravelry as a community.** Ravelry has drawn attention from social scientists as a space where a domestic craft becomes social and digital. @orton2014knit studies how new technologies and digital platforms change the experience of knitting as leisure, and @mayne2016feeling looks at how amateur knit and crochet makers find connection online. This work explains *why* people use Ravelry, but it is qualitative and doesn't look at which patterns succeed.
+**Similar to Ravelry as a community.** As Ravelry has gained popularity it has drawn attention from social scientists as a space where a domestic craft becomes social and digital. @orton2014knit studies how new technologies and digital platforms change the experience of knitting as leisure, and @mayne2016feeling looks at how amateur knit and crochet makers find connection online. This work explains *why* people use Ravelry, but it is qualitative and doesn't look at which patterns succeed.
 
 **Computational work on Ravelry.** @prabhumoye2017linguistic used Ravelry forum posts to study social influence. They measured influence by how many members went on to use a pattern mentioned in a post, and found that linguistic features of the posts improved the classification of influence by 3.15%. That supports question 5: the language around a pattern seems to be connected to whether people make it. Among student projects, a Wesleyan project [@ross_knitting_textmining] collected 24,795 Ravelry patterns and used TF-IDF and logistic regression on 11,840 English pattern descriptions to classify construction methods. A previous DSAN 5000 project [@powell_dsan5000] used the Ravelry API to predict pattern type with Naive Bayes and clustering, and found that most clusters mainly separated basic differences between patterns. Both focus on *what kind* of pattern something is, not on how popular it becomes.
 
