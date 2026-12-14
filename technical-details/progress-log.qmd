@@ -3,9 +3,8 @@
 - [x] Finish EDA write-up: per-step notes, statistical insights summary, introduction and conclusion pages
 - [x] Text analysis of pattern descriptions and attribute tags
 - [x] Supervised learning: identify and rank drivers of pattern popularity
-- [ ] Write report.qmd and finalize the landing page
-- [ ] Finish data cleaning write-up: Step 10 summary, missing-value plot notes
-- [ ] Fill in LLM usage log
+- [x] Write report.qmd and finalize the landing page
+- [x] Fill in LLM usage log
 - [ ] Write README and remove template instruction files
 - [ ] Final build + deploy to GU Domains (due 12-14-2026)
 
@@ -17,12 +16,19 @@ Solo project. Responsible for all roles.
 
 **Weekly project contribution log:**
 
+**M: 12-14-2026**
+
+- [x] Updated the final report and added report figures: popularity score distribution, knitting vs. crochet, free vs. paid, t-SNE groups by craft and popularity, feature importance, and predictability by pattern type
+- [x] Reviewed the site against the assignment instructions and made a final fixes list
+
 **Su: 12-13-2026**
 
 - [x] Finished supervised learning write-up: introduction and methods overview for each algorithm, regression, binary, and multi-class interpretations, and conclusion with limitations
 - [x] Data cleaning: added before/after missing-value plots and price outlier box plots, rewrote step descriptions, and expanded the introduction
 - [x] Unsupervised learning: wrote the introduction (PCA, t-SNE, K-Means, DBSCAN, hierarchical clustering) and the conclusion comparing methods and clusters vs. craft and popularity
 - [x] Planned the final report outline
+- [x] Drafted the final report and updated the landing page
+- [x] Site styling changes
 
 **Sa: 12-12-2026**
 
@@ -35,6 +41,8 @@ Solo project. Responsible for all roles.
 - [x] Binary and multi-class: compared logistic regression, linear SVM, KNN, decision tree, random forest, and gradient boosting; tuned the top models; gradient boosting best (binary test ROC-AUC 0.858, multi-class test macro F1 0.59)
 - [x] Plots: parity plot, ROC curves, confusion matrices, cross-task model comparison
 - [x] Literature search on content popularity prediction for related work
+- [x] Filled in the LLM usage log
+- [x] Cosmetic website updates
 
 **F: 12-11-2026**
 

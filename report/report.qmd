@@ -37,7 +37,7 @@ The final dataset contains 29,800 patterns (about 17,600 knitting and 12,200 cro
 
 ### How I did it
 
-**Collect** - I pulled patterns using the Raverlry website and I made sure to randomly pull so I didn't get only the most popular patterns or the least.
+**Collect** - I pulled patterns using the Raverlry API (way to get data froma a website) and I made sure to randomly pull so I didn't get only the most popular patterns or the least.
 
 **Clean** - I fixed missing values, place holder values, converted prices, filtered for only knit and crochet patterns and various other steps in order to make the data ready for modeling.
 
@@ -120,8 +120,6 @@ Overall for anyone how want to have a popular pattern on Ravelry I recommend to:
 **Sell as a download not print-only**
 
 - Print-only patterns scored lowest of the three availability types, these were also probably older patterns on the platform but in this digital age to give yourself more of chance its best to offer downloadable patterns.
-
-## Conclusion
 
 ## Conclusion
 
