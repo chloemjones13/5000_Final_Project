@@ -1,29 +1,57 @@
 # Introduction and Motivation
 
+This page will answer can we predict a patterns popularity? And if so what features are best in helping this prediction?
+
 # Methods Overview
 
 ## Three Prediction Tasks
+
+Regression: What is a patterns popularity score?
+
+Binary: Is a pattern popular?
+
+Classification: What is a patterns popularity score?
 
 ## Model Selection
 
 ### Model Rationale
 
+We wanted to use a large variety of model types due to no previous research on this topic so no clear standard model. From then we will tune only the top or few of the top models.
+
 ### Overview of Algorithms
 
 #### Baseline (dummy) models
 
+- A baseline or dummy model predicts the same thing for every pattern, just going off what the majority class is ignoring the features, so it shows the minimum score a real model has to beat. For our models the dummy score fir regression will be the mean and for classification will be guessing the majority class.
+
 #### Linear SVM / SVR
 
-#### Ridge /Logistic regression
+- A linear SVM finds the boundary that leaves the widest gap between classes/ separates them the most. SVR is a variation and does the same for numbers, ignoring errors inside a set margin. We use a linear SVM instead of a non-linear because
+
+Ridge /Logistic regression
+
+- Ridge is linear regression but it has a penalty that shrinks large coefficients and logistic regression applies the same linear idea to predict the probability of each class. This would also be a good model to use to explain to designers since its weights are very interoperable.
 
 #### K-nearest neighbors
 
+- K nearest neighbors or KNN predicts a pattern's popularity from the 15 most similar patterns in the training set or whatever number you decide for K. To use for regression you average their scores and for classification you take a majority vote from the labels in the K neighbors.
+
 #### Decision tree
+
+- A decision tree is a model that splits the data over and over on whichever feature best separates the outcomes, then predicts from the leaf a pattern lands in. This is also a very variance model since the trees shows its exact decisions but a single tree trends to have high variance.
 
 #### Random forest
 
+- A random forest trains many different decision trees on bootstrap samples of the data and random subsets of features, then averages them, which helps with the single decision tree problem of overfitting. We also can and do use this model for feature importance.
+
 #### **Gradient Boosting**
+
+- Gradient boosting is an ensemble model builds trees sequentially one after another, with each new tree fitted to the errors the previous trees still make.
 
 #### **MLP**
 
+- A multilayer perceptron or MLP model is a simple feed-forward neural network that learns non-linear relationships by passing inputs through layers of weighted units with activation functions, trained by backpropagation.
+
 #### **Ensemble(voting)**
+
+- A voting regressor averages the predictions of several different models, so their individual errors partly cancel out. We only used for regression and combined tuned gradient boosting, tuned random forest, and the MLP.
