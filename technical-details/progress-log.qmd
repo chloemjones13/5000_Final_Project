@@ -5,8 +5,8 @@
 - [x] Supervised learning: identify and rank drivers of pattern popularity
 - [x] Write report.qmd and finalize the landing page
 - [x] Fill in LLM usage log
-- [ ] Write README and remove template instruction files
-- [ ] Final build + deploy to GU Domains (due 12-14-2026)
+- [x] Write README and remove template instruction files
+- [x] Final build + deploy to GU Domains (due 12-14-2026)
 
 ## Chloe Jones
 
