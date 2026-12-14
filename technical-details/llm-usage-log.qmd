@@ -23,6 +23,6 @@ LLM tools were used in the following way for the tasks below
 - Code commenting and explanatory documentation
 - Debugging errors in all notebooks
 - Reviewing notebooks against the assignment instructions
-- Helping with website aesthetics
+- Website design: I first made layouts in canva then used Claude to generated the site styling in pink.scss (pink gingham background, white content panel, and layout spacing), and the yarn-ball decorations on the home page, which I then adjusted
 - Concept Explanation
 - Complex code blocks for extra analysis

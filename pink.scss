@@ -1,3 +1,5 @@
+// Styling generated with help from Claude [@claude_code]
+
 /*-- scss:defaults --*/
 $primary: #e75480;
 $navbar-bg: #e75480;
@@ -8,8 +10,8 @@ $navbar-fg: #ffffff;
 body {
   background-color: #ffffff;
   background-image:
-    repeating-linear-gradient(90deg, rgba(231, 84, 128, 0.45) 0 14px, transparent 14px 28px),
-    repeating-linear-gradient(0deg, rgba(231, 84, 128, 0.45) 0 14px, transparent 14px 28px);
+    repeating-linear-gradient(90deg, rgba(231, 84, 128, 0.2) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(0deg, rgba(231, 84, 128, 0.2) 0 14px, transparent 14px 28px);
   background-attachment: fixed;
 }
 
