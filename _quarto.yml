@@ -2,8 +2,7 @@ project:
   type: website
   render:
     - "*.qmd"
-    - "*.ipynb"
-    - "!xtra"    
+    - "*.ipynb"   
 
 website:
   title: "What makes a pattern popular?"
