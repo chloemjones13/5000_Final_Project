@@ -9,7 +9,7 @@ bibliography: ../assets/references.bib
 
 Ravelry is the largest online space for knitters and crocheters and other niche craft types. It's a pattern database, marketplace, and a social network all in one. Every Raverlry pattern competes for attention. Some get made by thousands of people, and most are made by only a handful.
 
-Using only information available when a pattern is first posted, I could explain about half of the differences in how popular patterns become. Who the pattern designer is mattered most, followed by whether the pattern is free, how long the description is, and how long it has been on Ravelry.
+Using only data available at time of data collection, I could explain about half of the differences in how popular patterns become. Who the pattern designer is mattered most, followed by whether the pattern is free, how long the description is, and how long it has been on Ravelry.
 
 Overall, I recommend designers build a following, offer some free patterns, write a fuller description, and sell as a download.
 
@@ -93,7 +93,7 @@ After the designer, the next best predictors were whether the pattern is free, h
 
 ### 6. About half of popularity is predictable
 
-Overall popularity is partly predictable. Using only what is known when a pattern is published, my models could explain about half of the differences in popularity. Overall, they were very good at telling highly popular patterns from unpopular ones, but struggled with patterns in the middle bracket.
+Overall popularity is partly predictable. Using data known at data collection, my models could explain about half of the differences in popularity. Overall, they were very good at telling highly popular patterns from unpopular ones, but struggled with patterns in the middle bracket.
 
 By pattern type, garments (skirt, pullover, jacket, cardigan) are the most predictable, and pet, "other", home, and bag patterns are the least. I would guess this is due to how authors fill out specific pattern types, but more analysis would be needed to say for sure.
 
@@ -123,7 +123,7 @@ Overall for anyone how want to have a popular pattern on Ravelry I recommend to:
 
 ## Conclusion
 
-Ravelry can be a competitive website and with over half a million patterns every pattern competes for attention, and this project set out to find what separates the ones that get noticed. Using only information available when a pattern is first posted, I could explain about half of the differences in how popular patterns become. Who the designer of a pattern is mattered most, while the craft, pattern type, and yarn type said almost nothing about how popular a pattern will be. For designers, this means effort is best spent building a following, offering some free patterns, and writing fuller descriptions, and for me and every other designer, it means that when I start posting my own patterns, building a community will matter as much as the patterns themselves.
+Ravelry can be a competitive website and with over half a million patterns every pattern competes for attention, and this project set out to find what separates the ones that get noticed. Using the Raverlry data, I could explain about half of the differences in how popular patterns become. Who the designer of a pattern is mattered most, while the craft, pattern type, and yarn type said almost nothing about how popular a pattern will be. For designers, this means effort is best spent building a following, offering some free patterns, and writing fuller descriptions, and for me and every other designer, it means that when I start posting my own patterns, building a community will matter as much as the patterns themselves.
 
 ### Limitations
 
