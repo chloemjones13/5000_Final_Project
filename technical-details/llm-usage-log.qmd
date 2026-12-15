@@ -25,4 +25,4 @@ LLM tools were used in the following way for the tasks below
 - Reviewing notebooks against the assignment instructions
 - Website design: I first made layouts in canva then used Claude to generated the site styling in pink.scss (pink gingham background, white content panel, and layout spacing), and the yarn-ball decorations on the home page, which I then adjusted
 - Concept Explanation
-- Complex code blocks for extra analysis
+- Complex code blocks for extra analysis meaning cells written complexly with Claude, marked `[@claude_code]`
